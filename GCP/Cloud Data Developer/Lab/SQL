@@ -1,0 +1,36 @@
+SELECT * FROM `qwiklabs-gcp-00-9935d67a73d6.covid_data.oxford_policy_tracker_by_countries` WHERE date = "2025-06-22" LIMIT 1000
+
+ SELECT
+   *
+ FROM `bigquery-public-data.covid19_govt_response.oxford_policy_tracker`
+ WHERE alpha_3_code<>'GBR' 
+   AND alpha_3_code<>'BRA'
+   AND alpha_3_code<>'CAN'
+   AND alpha_3_code<>'USA'
+
+
+--Task 1
+ #standardSQL
+ CREATE OR REPLACE TABLE `qwiklabs-gcp-00-9935d67a73d6.covid.oxford_policy_tracker`
+ PARTITION BY date
+ OPTIONS (
+   partition_expiration_days=1445,
+   description="weather stations with precipitation, partitioned by day"
+ ) AS
+
+ SELECT
+   *
+ FROM `bigquery-public-data.covid19_govt_response.oxford_policy_tracker`
+ WHERE alpha_3_code<>'GBR' 
+   AND alpha_3_code<>'BRA'
+   AND alpha_3_code<>'CAN'
+   AND alpha_3_code<>'USA' 
+
+
+--Task 2
+ CREATE OR REPLACE TABLE `qwiklabs-gcp-00-9935d67a73d6.covid_data.country_area_data`
+AS
+
+SELECT * FROM `bigquery-public-data.census_bureau_international.country_names_area`
+
+

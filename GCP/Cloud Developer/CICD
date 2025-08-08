@@ -1,0 +1,51 @@
+PROJECT_ID=roimb-appuser7
+REGION=asia-east2
+
+docker build -t venus-app:0.4 .
+
+docker images
+
+docker run -p 8080:8080 --name venus-app -d venus-app:0.4
+
+docker ps
+
+curl http://localhost:8080
+
+curl http://0.0.0.0:8080
+
+docker logs b2add440587e
+
+docker stop f978938c4813
+
+docker exec -it b2add440587e bash
+
+gcloud auth configure-docker ${REGION}-docker.pkg.dev
+
+docker build -t ${REGION}-docker.pkg.dev/${PROJECT_ID}/venus/venus-app:0.8 .
+
+docker push ${REGION}-docker.pkg.dev/${PROJECT_ID}/venus/venus-app:0.8
+
+gcloud run deploy venus-app --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/venus/venus-app:0.8 --region ${REGION} --allow-unauthenticated
+
+docker stop $(docker ps -q)
+
+docker rm $(docker ps -aq)
+
+docker rmi ${REGION}-docker.pkg.dev/$PROJECT_ID/venus/venus-app:0.4
+
+docker rmi -f $(docker images -aq)
+
+docker pull ${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repo/my-app:0.4
+
+rm -rf lampp
+
+git clone https://github.com/ROIMoonbank/Venus
+
+git clone https://github.com/roigcp/docker
+
+
+gcloud config set project roimb-appuser7
+
+
+
+

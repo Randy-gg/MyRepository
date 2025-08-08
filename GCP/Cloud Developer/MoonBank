@@ -1,0 +1,150 @@
+git clone https://github.com/ROIMoonbank/Venus
+
+#To set up authentication to Docker repositories in the region Region, in Cloud Shell, run the following command
+gcloud auth configure-docker ${REGION}-docker.pkg.dev
+gcloud auth configure-docker asia-east2-docker.pkg.dev
+
+
+REPO=asia-east2-docker.pkg.dev/${PROJECT_ID}/venus
+
+REPO=asia-east2-docker.pkg.dev/${PROJECT_ID}/venus
+
+cat > cloudbuild.yaml <<EOF
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: [ 'build', '-t', '${REPO}/venus-app-image', '.' ]
+images:
+- '${REPO}/venus-app-image'
+EOF
+
+steps:
+  - id: "build image"
+    name: "gcr.io/cloud-builders/docker"
+    entrypoint: 'bash'
+    args:
+      ['-c', 'docker build --build-arg CONTAINER_PRIVATE_KEY=$$PRIVATE_KEY --build-arg CONTAINER_PUBLIC_KEY=$$PUBLIC_KEY -t gcr.io/${PROJECT_ID}/${_JOB_NAME} /path/to/Dockerfile']
+    secretEnv: [ 'PRIVATE_KEY', 'PUBLIC_KEY' ]
+
+
+gcloud builds submit --region=asia-east2 --config=cloudbuild.yaml
+
+gcloud builds submit --tag asia-east2-docker.pkg.dev/venus/venus-app-image
+
+gcloud container images list
+
+#To set your project ID and region environment variables, in Cloud Shell, run the following commands
+PROJECT_ID=$(gcloud config get-value project)
+REGION=Region
+
+--Cloud Source Repositories
+#Provide your authentication credentials:
+gcloud init
+
+#Clone this repository to a local Git repository
+gcloud source repos clone Venus --project=roimb-appuser7
+
+#Switch to your new local Git repository
+cd Venus
+
+#After you've committed code to your local Git repository, push it to this repository
+git push -u origin master
+
+#If you are using a version of Git with main as the default branch instead of master, after you've committed code to your local Git repository, push it to this repository using
+git push -u origin main
+
+#Once you've completed all these steps, refresh your browser
+
+https://storage.googleapis.com/roimb-appuser7-bucket/cc88a021be36726a1590f88d766ec3a1273a418b94336a338fd7b4e6c149f867
+https://storage.cloud.google.com/roimb-appuser7-bucket/cc88a021be36726a1590f88d766ec3a1273a418b94336a338fd7b4e6c149f867
+
+    public_url = storage.upload_file(
+        img.read(),
+        img.filename,
+        img.content_type
+    )
+
+docker buildx build -t venus-app:latest
+
+docker run -it --rm -p 8080:8080 venus-app:latest
+
+docker build -t venus-app:0.2 .
+
+docker images
+
+docker run -p 8080:8080 --name venus-app2 -d venus-app:0.2
+
+docker run -p 8080:8080 --name venus-app-1 -d venus-app:0.1
+
+curl http://localhost:8080
+
+docker stop 5088c6b0fb15e19c4b2c96190340744d0ab6387de29959c22bbf381bee401e3d
+
+docker stop bf4f5789791c78e53931e37195dcc5b3d24fd5bb1294c02690ec2de790fc656a
+
+docker stop  df71ff17c97c9a6285a56aefca5ff6245b6571881ba17b1ed27f098ac2070553
+
+docker stop 21bcf70f05d8
+
+
+docker logs bf4f5789791c78e53931e37195dcc5b3d24fd5bb1294c02690ec2de790fc656a
+
+docker stop ba57923d0e0946ec2eb7c9655e4dba1a1a70fe89de0afa8a0fd3f265e0ecbb4b
+
+docker stop ba57923d0e09
+
+docker build -t ${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repo/my-app:1.0 .
+
+gcloud builds submit --tag asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:1.0 .
+
+
+docker rmi asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:0.1
+
+docker pull asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:0.1
+
+docker run -p 8080:8080 -d asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:0.1
+
+docker run -p 8080:8080 -d asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app
+
+gcloud run deploy venus-app --image asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:0.1 --region asia-east2 --allow-unauthenticated
+
+-----------------------------------
+
+PROJECT_ID=roimb-appuser7
+REGION=asia-east2
+
+docker build -t venus-app:1.0 .
+
+docker images
+
+docker run -p 8080:8080 --name venus-app -d venus-app:1.0
+
+docker ps
+
+curl http://localhost:8080
+
+docker logs 0a07dd8d9b053d95ec227c49c316cd97304d3dbd0644ecf4bc3fac2d87464f88
+
+
+docker exec -it 0a07dd8d9b053d95ec227c49c316cd97304d3dbd0644ecf4bc3fac2d87464f88 bash
+
+gcloud auth configure-docker ${REGION}-docker.pkg.dev
+
+docker build -t ${REGION}-docker.pkg.dev/${PROJECT_ID}/venus/venus-app:1.1 .
+
+docker push ${REGION}-docker.pkg.dev/$PROJECT_ID/venus/venus-app:1.1
+
+gcloud run deploy venus-app --image asia-east2-docker.pkg.dev/roimb-appuser7/venus/venus-app:1.1 --region asia-east2 --allow-unauthenticated
+
+docker stop $(docker ps -q)
+
+docker rm $(docker ps -aq)
+
+docker rmi ${REGION}-docker.pkg.dev/$PROJECT_ID/venus/venus-app:0.3
+
+docker rmi -f $(docker images -aq)
+
+docker pull ${REGION}-docker.pkg.dev/${PROJECT_ID}/my-repo/my-app:0.2
+
+rm -rf lampp
+
+git clone https://github.com/ROIMoonbank/Venus
